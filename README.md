@@ -1,1 +1,3 @@
-# marikmedia
+# Marik Media
+
+Web Marik Media.
