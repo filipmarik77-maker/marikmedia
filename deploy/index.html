@@ -54,6 +54,13 @@ section>.label{margin-bottom:.2rem}
 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.6rem}
 .jump a{color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.45rem 1rem;font-size:.95rem}
 .jump a:hover{background:rgba(255,255,255,.28)}
+.demo{margin:0 0 1.4rem;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0F0E0C;box-shadow:0 24px 60px -30px rgba(123,47,247,.45)}
+.demo .bar{display:flex;align-items:center;gap:6px;padding:.55rem .8rem;background:#1b1916;border-bottom:1px solid #2a2722}
+.demo .bar i{width:10px;height:10px;border-radius:50%;background:#3a3631}
+.demo .bar span{margin-left:.6rem;font-size:.75rem;color:#8e877b}
+.demo video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0F0E0C}
+.demo figcaption{padding:.8rem 1rem;font-size:.9rem;color:var(--muted);background:var(--surface)}
+.demo figcaption a{color:var(--violet);font-weight:600;text-decoration:none;white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 1.2rem}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;display:grid;gap:.25rem;position:relative;overflow:hidden;transition:transform .25s ease,border-color .25s ease}
 .card::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--violet),var(--pink));transform:scaleX(.25);transform-origin:left;transition:transform .35s ease}
@@ -123,6 +130,11 @@ footer{border-top:1px solid var(--line);padding-block:1.2rem 2rem;color:var(--mu
     <div class="label">Služba 2 · novinka</div>
     <h2>Custom animované webové stránky</h2>
     <p class="lead">Navrhneme a vytvoříme pro Vás moderní web na míru, s plynulými animacemi a v barvách Vaší značky. Takový web zaujme na první pohled a z návštěvníka udělá zákazníka.</p>
+    <figure class="demo">
+      <div class="bar"><i></i><i></i><i></i><span>Ukázka: Britva Barber Studio</span></div>
+      <video src="videa/web-ukazka-britva.mp4" poster="videa/web-ukazka-britva.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <figcaption>Ukázkový web pro fiktivní barbershop: animace, interaktivní ceník a rezervace na pár kliknutí. <a href="ukazka-web/">Proklikejte si ho sami →</a></figcaption>
+    </figure>
     <div class="cards">
       <div class="card"><strong>Barbershopy a salony</strong><span>Ceník, ukázky práce a rychlé objednání</span></div>
       <div class="card"><strong>Kavárny a bistra</strong><span>Menu, atmosféra podniku a otevírací doba</span></div>
