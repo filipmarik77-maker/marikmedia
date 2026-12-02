@@ -94,6 +94,10 @@ section>.label{margin-bottom:.2rem}
 .pop .x:hover{color:var(--fg)}
 @media (prefers-reduced-motion:reduce){.tile,.blob{animation:none}.pop{transition:none}}
 @media (max-width:560px){.pop{padding:.9rem .9rem 1rem}.pop p{display:none}.pop h3{font-size:1.05rem;margin-bottom:.3rem}.pop a{padding:.5rem .6rem}}
+.types{list-style:none;padding:0;margin:.5rem 0 1.4rem;display:flex;flex-wrap:wrap;gap:8px}
+.types li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-weight:600;font-size:.95rem;transition:border-color .25s,transform .25s}
+.types li::before{content:"✓";color:var(--pink);margin-right:.45rem;font-weight:700}
+.types li:hover{border-color:var(--violet);transform:translateY(-2px)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 1.2rem}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;display:grid;gap:.25rem;position:relative;overflow:hidden;transition:transform .25s ease,border-color .25s ease}
 .card::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--violet),var(--pink));transform:scaleX(.25);transform-origin:left;transition:transform .35s ease}
@@ -177,12 +181,10 @@ footer{border-top:1px solid var(--line);padding-block:1.2rem 2rem;color:var(--mu
       <video src="videa/web-ukazka-britva.mp4" poster="videa/web-ukazka-britva.jpg" autoplay muted loop playsinline preload="metadata"></video>
       <figcaption>Ukázkový web pro fiktivní barbershop: animace, interaktivní ceník a rezervace na pár kliknutí. <a href="ukazka-web/">Proklikejte si ho sami →</a></figcaption>
     </figure>
-    <div class="cards">
-      <div class="card"><strong>Barbershopy a salony</strong><span>Ceník, ukázky práce a rychlé objednání</span></div>
-      <div class="card"><strong>Kavárny a bistra</strong><span>Menu, atmosféra podniku a otevírací doba</span></div>
-      <div class="card"><strong>Řemeslníci</strong><span>Reference, služby a kontakt na jedno kliknutí</span></div>
-      <div class="card"><strong>Landing page pro e‑shop</strong><span>Jedna stránka, která prodává Váš produkt</span></div>
-    </div>
+    <p class="label">Jaké weby děláme</p>
+    <ul class="types">
+      <li>Informační weby</li><li>E‑shopy</li><li>Interaktivní weby</li><li>Animované weby</li><li>Klasické weby bez animací</li><li>Landing page</li><li>Webové aplikace</li><li>Rezervační weby</li>
+    </ul>
     <ul>
       <li>Každý web děláme na míru, žádná šablona</li>
       <li>Skvěle funguje na mobilu i počítači</li>
