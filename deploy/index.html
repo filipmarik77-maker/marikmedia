@@ -272,7 +272,7 @@ addEventListener("scroll",upd,{passive:true});upd();
 var side=document.getElementById("side"),cb=document.getElementById("cbox");
 function play(){cb.classList.remove("play");void cb.offsetWidth;cb.classList.add("play")}
 if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){side.classList.toggle("off",e.isIntersecting);if(e.isIntersecting&&!cb.dataset.p){cb.dataset.p=1;play()}})},{threshold:.35}).observe(cb)}
-side.onclick=function(ev){ev.preventDefault();kon.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(play,550)};
+side.onclick=function(ev){ev.preventDefault();delete cb.dataset.p;kon.scrollIntoView({behavior:"smooth",block:"center"})};
 document.getElementById("popx").onclick=function(){closed=true;try{sessionStorage.setItem("popx","1")}catch(e){}upd()};})();
 </script>
 </body>
