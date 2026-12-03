@@ -454,14 +454,15 @@ if(!f.elements.souhlas.checked)return bad(f.elements.souhlas,"Potvrďte prosím 
 btn.disabled=true;btn.classList.add("busy");btn.querySelector("b").textContent="Odesílám…";er.classList.remove("on");
 var d={"Jméno a příjmení":v("jmeno"),"Firma / e-shop":v("firma")||"-","E-mail":v("email"),"Telefon":v("telefon"),"Služba":v("sluzba"),"Poznámka":v("poznamka")||"-","Zdroj":"lead z webu (marikmedia.cz)",
 email:v("email"),_replyto:v("email"),_subject:"Nová poptávka z webu: "+v("jmeno")+" – "+v("sluzba"),_template:"table",_captcha:"false",_honey:""};
-var ac=("AbortController" in window)?new AbortController():null,slow=setTimeout(function(){er.textContent="Odesílám, ještě chvilku strpení…";er.style.color="var(--muted)";er.classList.add("on")},4000);if(ac)setTimeout(function(){ac.abort()},60000);
+var ac=("AbortController" in window)?new AbortController():null,slow=setTimeout(function(){er.textContent="Odesílám, ještě chvilku strpení…";er.style.color="var(--muted)";er.classList.add("on")},4000);if(ac)setTimeout(function(){ac.abort()},25000);
 function send(){return fetch(EP,{signal:ac?ac.signal:undefined,method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(!j||String(j.success)!=="true")throw new Error(j&&j.message||"fail");return j})}
 send().catch(function(){return new Promise(function(r){setTimeout(r,1500)}).then(send)}).then(function(j){
 clearTimeout(slow);er.classList.remove("on");er.style.color="";if(!j||String(j.success)!=="true")throw new Error(j&&j.message||"fail");
 box.classList.add("sent");box.scrollIntoView({behavior:"smooth",block:"center"});
 if(window.mmCelebrate)window.mmCelebrate();
 }).catch(function(){clearTimeout(slow);er.style.color="";btn.disabled=false;btn.classList.remove("busy");btn.querySelector("b").textContent="Odeslat poptávku";
-er.innerHTML="Odeslání se nepovedlo. Zkuste to prosím znovu, nebo nám napište na <a href=\"mailto:marikmedia.cz@gmail.com\">marikmedia.cz@gmail.com</a> či zavolejte na <a href=\"tel:+420777082142\">+420 777 082 142</a>.";er.classList.add("on")})});
+var mb="Jméno: "+d["Jméno a příjmení"]+"\nFirma: "+d["Firma / e-shop"]+"\nE-mail: "+d["E-mail"]+"\nTelefon: "+d["Telefon"]+"\nSlužba: "+d["Služba"]+"\nPoznámka: "+d["Poznámka"],mh="mailto:marikmedia.cz@gmail.com?subject="+encodeURIComponent(d._subject)+"&body="+encodeURIComponent(mb);
+er.innerHTML="Odeslání přes web se teď nepovedlo. <a href=\""+mh+"\"><b>Klikněte sem a odešlete poptávku e‑mailem</b></a> (vše je předvyplněné), nebo zavolejte na <a href=\"tel:+420777082142\">+420 777 082 142</a>.";er.classList.add("on")})});
 })();
 </script>
 <script>
