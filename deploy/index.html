@@ -197,6 +197,30 @@ section>.label{margin-bottom:.2rem}
 .js .lf .grid>*{opacity:0;transform:translateY(16px)}
 .lf.in .grid>*{opacity:1;transform:none;transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms)}
 @media (prefers-reduced-motion:reduce){.lf::before,.lf .send::after,.fld.bad input,.fld.bad select{animation:none}.js .lf .grid>*{opacity:1;transform:none}.lf.sent .done,.lf .done circle,.lf .done path{animation:none;stroke-dashoffset:0}}
+.cel{position:fixed;inset:0;z-index:80;display:grid;place-items:center;overflow:hidden;pointer-events:auto;cursor:pointer}
+.cel .bg{position:absolute;inset:-20%;background:radial-gradient(circle at 50% 50%,rgba(247,37,133,.97),rgba(123,47,247,.98) 45%,rgba(18,13,29,.99) 75%);animation:celbg .6s ease-out both}
+@keyframes celbg{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+.cel.out{animation:celout .5s ease-in forwards}
+@keyframes celout{to{opacity:0;transform:scale(1.08)}}
+.cel .rays{position:absolute;width:160vmax;height:160vmax;left:50%;top:50%;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(rgba(255,255,255,.10) 0 8deg,transparent 8deg 20deg);animation:celspin 9s linear infinite,celfade .8s ease-out both}
+@keyframes celspin{to{transform:rotate(360deg)}}
+@keyframes celfade{from{opacity:0;transform:scale(.3)}}
+.cel .celc{position:relative;text-align:center;color:#fff;padding:0 20px;max-width:560px}
+.cel .badge{width:130px;height:130px;margin:0 auto 1.2rem;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,255,255,.22),0 0 0 22px rgba(255,255,255,.1),0 20px 60px rgba(0,0,0,.35);animation:celpop .9s cubic-bezier(.34,1.8,.5,1) .35s both}
+@keyframes celpop{0%{transform:scale(0) rotate(-200deg)}100%{transform:none}}
+.cel .badge svg{width:70px;height:70px}
+.cel .badge path{fill:none;stroke:url(#celg);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:draw .5s 1s ease forwards}
+.cel h2{font-family:var(--display);font-size:clamp(2rem,8vw,3.4rem);line-height:1.05;margin:0 0 .6rem;letter-spacing:-.01em;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.cel h2 span{display:inline-block;animation:celword .7s cubic-bezier(.34,1.6,.6,1) both}
+@keyframes celword{from{opacity:0;transform:translateY(60px) rotate(12deg) scale(.4)}}
+.cel p{font-size:clamp(1.05rem,3.6vw,1.3rem);margin:0 auto;max-width:28em;opacity:0;animation:celin .7s 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes celin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.cel small{display:block;margin-top:1.4rem;opacity:0;font-size:.85rem;animation:celin .6s 2.6s forwards}
+.cel .rk2{position:absolute;width:120px;height:60px;left:-160px;top:70%;animation:celrk 1.6s cubic-bezier(.45,0,.25,1) .2s forwards;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.cel .rk2 .fl{transform-origin:14px 16px;animation:flick .1s linear infinite alternate}
+@keyframes celrk{0%{transform:translate(0,0) rotate(-20deg)}100%{transform:translate(calc(100vw + 320px),-75vh) rotate(-28deg)}}
+.cpart{position:fixed;z-index:81;pointer-events:none;will-change:transform}
+@media (prefers-reduced-motion:reduce){.cel .bg,.cel .rays,.cel .badge,.cel h2 span,.cel p,.cel small,.cel .rk2,.cel.out{animation:none;opacity:1}.cel .rk2{display:none}.cel .badge path{animation:none;stroke-dashoffset:0}}
 footer{border-top:1px solid var(--line);padding-block:1.2rem 2rem;color:var(--muted);font-size:.9rem}
 </style>
 </head>
@@ -329,7 +353,7 @@ footer{border-top:1px solid var(--line);padding-block:1.2rem 2rem;color:var(--mu
       <div class="done" role="status" aria-live="polite">
         <svg viewBox="0 0 84 84" aria-hidden="true"><defs><linearGradient id="lfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B2FF7"/><stop offset="1" stop-color="#F72585"/></linearGradient></defs><circle cx="42" cy="42" r="37"/><path d="M26 43 L37 54 L59 31"/></svg>
         <h3>Děkujeme za Váš zájem!</h3>
-        <p>Vaši poptávku jsme v pořádku přijali. V následujících dnech Vás budeme kontaktovat e‑mailem nebo telefonem.</p>
+        <p>Vaši poptávku jsme v pořádku přijali. Budeme Vás kontaktovat ještě dnes nebo v následujících dnech, e‑mailem nebo telefonem.</p>
       </div>
     </div>
   </section>
@@ -393,10 +417,29 @@ function send(){return fetch(EP,{signal:ac?ac.signal:undefined,method:"POST",hea
 send().catch(function(){return new Promise(function(r){setTimeout(r,1500)}).then(send)}).then(function(j){
 clearTimeout(slow);er.classList.remove("on");er.style.color="";if(!j||String(j.success)!=="true")throw new Error(j&&j.message||"fail");
 box.classList.add("sent");box.scrollIntoView({behavior:"smooth",block:"center"});
-if(typeof window.mmBurst==="function"&&!matchMedia("(prefers-reduced-motion:reduce)").matches)setTimeout(function(){window.mmBurst(box)},500);
+if(window.mmCelebrate)window.mmCelebrate();
 }).catch(function(){clearTimeout(slow);er.style.color="";btn.disabled=false;btn.classList.remove("busy");btn.querySelector("b").textContent="Odeslat poptávku";
 er.innerHTML="Odeslání se nepovedlo. Zkuste to prosím znovu, nebo nám napište na <a href=\"mailto:marikmedia.cz@gmail.com\">marikmedia.cz@gmail.com</a> či zavolejte na <a href=\"tel:+420777082142\">+420 777 082 142</a>.";er.classList.add("on")})});
 })();
+</script>
+<script>
+window.mmCelebrate=function(){var red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var o=document.createElement("div");o.className="cel";o.setAttribute("role","dialog");o.setAttribute("aria-live","assertive");
+var w="Děkujeme za objednávku!".split(" ").map(function(x,i){return '<span style="animation-delay:'+(0.55+i*0.12)+'s">'+x+'</span>'}).join(" ");
+o.innerHTML='<i class="bg"></i><i class="rays"></i><i class="rk2"><svg viewBox="0 0 64 32" width="120" height="60" aria-hidden="true"><path class="fl" d="M14 16 L0 9 L5 16 L0 23 Z" fill="#FFC857"/><path class="fl" d="M14 16 L5 12 L8 16 L5 20 Z" fill="#fff"/><path d="M14 9 H40 Q58 9 63 16 Q58 23 40 23 H14 Z" fill="#fff"/><path d="M40 9 Q58 9 63 16 Q58 23 40 23 Z" fill="#F72585"/><circle cx="31" cy="16" r="4" fill="#7B2FF7" stroke="#F72585" stroke-width="1.5"/><path d="M18 9 L12 2 H22 L28 9 Z M18 23 L12 30 H22 L28 23 Z" fill="#7B2FF7"/></svg></i><div class="celc"><div class="badge"><svg viewBox="0 0 70 70" aria-hidden="true"><defs><linearGradient id="celg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B2FF7"/><stop offset="1" stop-color="#F72585"/></linearGradient></defs><path d="M16 37 L30 51 L55 22"/></svg></div><h2>'+w.replace(/(<span[^>]*>)/g,"$1").replace("> <","> <")+'</h2><p>Ozveme se Vám <b>ještě dnes</b> nebo v následujících dnech, e‑mailem nebo telefonem.</p><small>Klepnutím zavřete</small></div>';
+document.body.appendChild(o);
+var shut=function(){if(o.dataset.c)return;o.dataset.c=1;o.classList.add("out");setTimeout(function(){o.remove()},520)};
+o.addEventListener("click",shut);setTimeout(shut,7000);
+if(red)return;
+var cols=["#FFC857","#F72585","#7B2FF7","#fff","#2EE6D6","#9D4EDD"],W=innerWidth,H=innerHeight,parts=[];
+function boom(cx,cy,n,sp){for(var i=0;i<n;i++){var e=document.createElement("i");e.className="cpart";var sz=6+Math.random()*10,sh=Math.random();e.style.width=sz+"px";e.style.height=(sh<.4?sz*.45:sz)+"px";e.style.background=cols[i%cols.length];e.style.borderRadius=sh>.7?"50%":"2px";e.style.left="0";e.style.top="0";document.body.appendChild(e);
+var a=Math.random()*6.283,v=sp*(.4+Math.random()*.8);parts.push({e:e,x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.35,r:Math.random()*360,vr:(Math.random()-.5)*18,life:0})}}
+setTimeout(function(){boom(W/2,H/2,140,16)},450);
+setTimeout(function(){boom(W*.2,H*.75,60,13);boom(W*.8,H*.75,60,13)},900);
+setTimeout(function(){boom(W*.5,H*.25,70,12)},1500);
+var t0=performance.now();(function tick(t){for(var i=parts.length-1;i>=0;i--){var p=parts[i];p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;
+p.e.style.transform="translate("+p.x+"px,"+p.y+"px) rotate("+p.r+"deg)";p.e.style.opacity=Math.max(0,1-p.life/170);if(p.life>170||p.y>H+40){p.e.remove();parts.splice(i,1)}}
+if(t-t0<6000||parts.length)requestAnimationFrame(tick)})(t0)};
 </script>
 </body>
 </html>
