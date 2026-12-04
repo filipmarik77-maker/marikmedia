@@ -480,10 +480,16 @@ if(t-t0<6000||parts.length)requestAnimationFrame(tick)})(t0)};
 .cc input[type=checkbox]{flex:none;width:20px;height:20px;margin-top:.15rem;accent-color:var(--fg)}
 .cc .sv{display:none}.cc.open .sv{display:inline-block}.cc.open .st{display:none}
 body.cc-open .pop{display:none}
+.ccbg{position:fixed;inset:0;z-index:69;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none}
+body.cc-open .ccbg{display:block}
+html.cc-lock,html.cc-lock body{overflow:hidden}
+.cc{left:50%;right:auto;top:50%;bottom:auto;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;transform:translate(-50%,-50%)}
+@keyframes ccin{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 footer button.ccl{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media (max-width:560px){.cc{max-width:none}.cc .ccb button{flex:1 1 auto}}
+@media (max-width:560px){.cc .ccb button{flex:1 1 auto}}
 </style>
-<div class="cc" id="cc" role="dialog" aria-label="Nastavení cookies">
+<div class="ccbg" id="ccbg"></div>
+<div class="cc" id="cc" role="dialog" aria-modal="true" aria-label="Nastavení cookies">
   <h3>Cookies</h3>
   <p>Nezbytné cookies potřebujeme, aby web fungoval. Analytické cookies (Google Analytics) nám pomáhají zjistit, jak web používáte, a zapneme je jen s Vaším souhlasem. Souhlas můžete kdykoli změnit v patičce webu.</p>
   <div class="set">
@@ -505,8 +511,8 @@ function load(){if(loaded)return;loaded=true;var s=document.createElement("scrip
 function apply(a){gtag("consent","update",{analytics_storage:a?"granted":"denied"});if(a)load()}
 function get(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
 function save(a){try{localStorage.setItem(K,JSON.stringify({a:a,t:Date.now()}))}catch(e){}apply(a);hide()}
-function show(open){box.checked=!!(get()||{}).a;cc.classList.add("on");cc.classList.toggle("open",!!open);document.body.classList.add("cc-open")}
-function hide(){cc.classList.remove("on","open");document.body.classList.remove("cc-open")}
+function show(open){box.checked=!!(get()||{}).a;cc.classList.add("on");cc.classList.toggle("open",!!open);document.body.classList.add("cc-open");document.documentElement.classList.add("cc-lock");setTimeout(function(){try{document.getElementById("cc-all").focus({preventScroll:true})}catch(e){}},50)}
+function hide(){cc.classList.remove("on","open");document.body.classList.remove("cc-open");document.documentElement.classList.remove("cc-lock")}
 document.getElementById("cc-all").onclick=function(){save(true)};
 document.getElementById("cc-no").onclick=function(){save(false)};
 document.getElementById("cc-set").onclick=function(){cc.classList.add("open")};
