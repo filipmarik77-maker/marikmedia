@@ -412,7 +412,7 @@ footer{border-top:1px solid var(--line);padding-block:1.2rem 2rem;color:var(--mu
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 Marik Media · Filip Mařík</div></footer>
+<footer><div class="wrap">© 2026 Marik Media · Filip Mařík · <button class="ccl" type="button" onclick="mmCookies()">Nastavení cookies</button></div></footer>
 <script>
 (function(){var els=document.querySelectorAll(".rv");
 if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
@@ -461,6 +461,58 @@ setTimeout(function(){boom(W*.5,H*.25,70,12)},1500);
 var t0=performance.now();(function tick(t){for(var i=parts.length-1;i>=0;i--){var p=parts[i];p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;
 p.e.style.transform="translate("+p.x+"px,"+p.y+"px) rotate("+p.r+"deg)";p.e.style.opacity=Math.max(0,1-p.life/170);if(p.life>170||p.y>H+40){p.e.remove();parts.splice(i,1)}}
 if(t-t0<6000||parts.length)requestAnimationFrame(tick)})(t0)};
+</script>
+<style>
+.cc{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:70;max-width:460px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35);padding:1.1rem 1.15rem;font-size:.92rem;line-height:1.5;display:none}
+.cc.on{display:block;animation:ccin .35s ease both}
+@keyframes ccin{from{opacity:0;transform:translateY(16px)}}
+.cc h3{margin:0 0 .35rem;font-family:var(--display);font-size:1.05rem}
+.cc p{margin:0 0 .8rem;color:var(--muted)}
+.cc .ccb{display:flex;flex-wrap:wrap;gap:8px}
+.cc button{font:600 .9rem var(--body);border-radius:10px;padding:.6rem .95rem;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.cc button.pri{background:var(--fg);color:var(--on);border-color:var(--fg)}
+.cc button:hover{opacity:.88}
+.cc .set{display:none;margin:0 0 .9rem;border-top:1px solid var(--line);padding-top:.7rem}
+.cc.open .set{display:grid;gap:.6rem}
+.cc .row{display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between}
+.cc .row b{display:block;font-size:.92rem}
+.cc .row span{color:var(--muted);font-size:.84rem}
+.cc input[type=checkbox]{flex:none;width:20px;height:20px;margin-top:.15rem;accent-color:var(--fg)}
+.cc .sv{display:none}.cc.open .sv{display:inline-block}.cc.open .st{display:none}
+body.cc-open .pop{display:none}
+footer button.ccl{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:560px){.cc{max-width:none}.cc .ccb button{flex:1 1 auto}}
+</style>
+<div class="cc" id="cc" role="dialog" aria-label="Nastavení cookies">
+  <h3>Cookies</h3>
+  <p>Nezbytné cookies potřebujeme, aby web fungoval. Analytické cookies (Google Analytics) nám pomáhají zjistit, jak web používáte, a zapneme je jen s Vaším souhlasem. Souhlas můžete kdykoli změnit v patičce webu.</p>
+  <div class="set">
+    <label class="row"><div><b>Nezbytné</b><span>Uložení Vaší volby cookies. Vždy zapnuté.</span></div><input type="checkbox" checked disabled></label>
+    <label class="row"><div><b>Analytické</b><span>Google Analytics 4 (Google Ireland Ltd.): anonymní statistiky návštěvnosti, uchování 14 měsíců.</span></div><input type="checkbox" id="cc-a"></label>
+  </div>
+  <div class="ccb">
+    <button class="pri" id="cc-all" type="button">Přijmout vše</button>
+    <button id="cc-no" type="button">Odmítnout</button>
+    <button class="st" id="cc-set" type="button">Nastavení</button>
+    <button class="sv" id="cc-save" type="button">Uložit výběr</button>
+  </div>
+</div>
+<script>
+(function(){var ID="G-FY1Y9R7VYQ",K="mm_consent",cc=document.getElementById("cc"),box=document.getElementById("cc-a"),loaded=false;
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});
+function load(){if(loaded)return;loaded=true;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s);gtag("js",new Date());gtag("config",ID)}
+function apply(a){gtag("consent","update",{analytics_storage:a?"granted":"denied"});if(a)load()}
+function get(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+function save(a){try{localStorage.setItem(K,JSON.stringify({a:a,t:Date.now()}))}catch(e){}apply(a);hide()}
+function show(open){box.checked=!!(get()||{}).a;cc.classList.add("on");cc.classList.toggle("open",!!open);document.body.classList.add("cc-open")}
+function hide(){cc.classList.remove("on","open");document.body.classList.remove("cc-open")}
+document.getElementById("cc-all").onclick=function(){save(true)};
+document.getElementById("cc-no").onclick=function(){save(false)};
+document.getElementById("cc-set").onclick=function(){cc.classList.add("open")};
+document.getElementById("cc-save").onclick=function(){save(box.checked)};
+window.mmCookies=function(){show(true)};
+var c=get();if(c&&typeof c.a==="boolean"&&Date.now()-c.t<31536000000){apply(c.a)}else{show(false)}})();
 </script>
 </body>
 </html>
